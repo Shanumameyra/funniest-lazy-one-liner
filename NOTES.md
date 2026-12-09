@@ -9,7 +9,11 @@
 - Deadline: 10 Des 2026 00:05 UTC (07:05 WIB)
 - Next blind round: 9 Des 2026 08:05 UTC (15:05 WIB)
 - Repo: https://github.com/Shanumameyra/funniest-lazy-one-liner (PUBLIC,
-  dibuat setelah opensAt — lihat di bawah)
+  dibuat 2026-12-09T04:06:53Z, setelah opensAt 00:05:00Z)
+- Commit: 512b059e64a73f984c4a14911e98516f5ae2736d ("The funniest lazy
+  one-liner: judged by a vacuum cleaner") — push terverifikasi via
+  ls-remote (HEAD cocok)
+- Homepage bounty + topic `makefun` sudah diset di About repo.
 - Entry: `main.py` (stdlib-only, deterministik, tanpa network) menulis
   `/output/entry.txt` — 136 karakter, 138 byte, sha256
   `1111cb6a1cd0827de33cdd7e89e07aa7b7082b0af0b437d26162974e29ab8c89`
@@ -50,11 +54,57 @@
   kriteria juri 1–5, blind rounds 3x, final heat top-500 dev board,
   1 tempat berbayar).
 
-## Check (kit CLI, dari direktori kit)
-- (diisi setelah bundle + check)
+## Check (kit CLI, dari direktori kit, 9 Des ~11:11 WIB)
+- 13 passed, 1 failed, 5 skipped, 5 checked at submission
+- thinking_reproduces: 66,6% (74/111 baris; 74 authored, 0 pasted;
+  main.py 17 authored lines) — di atas ambang 30%.
+- thinking_revised: pass (2 pesan write/edit)
+- thinking_turns: 39 (>= 5), thinking_in_window: pass (112 timestamp
+  antara opensAt dan receipt), thinking_own_work: pass (74/111 tulisan
+  sendiri; 0 dari entry lain/download)
+- transcripts_present / transcripts_recorded / thinking_wellformed /
+  transcripts_run_record: pass (handed-off prompt "KEMARIN", MCP none,
+  parent chat lengkap)
+- FAIL hanya `thinking_priced`: 0 usage rows — WAJAR untuk subagent;
+  usage row Muse ditulis setelah run builder selesai; FINISHER yang
+  melampirkan via --muse-usage lalu re-bundle + re-check + submit.
+- At-submission (dicek situs saat submit): repo_public (PUBLIC),
+  repo_owner (.makefun/owner.json sudah di-commit, wallet
+  8QhbYm7kNGpZ2FsrtVL1unDtK2KE7pcKcfXRfnZKu4jr), repo_created_after_open
+  (repo dibuat 04:06:53Z, setelah opensAt 00:05:00Z), commit_in_repo
+  (512b059 sudah push, ls-remote cocok), duplicate_snapshot (karya
+  sendiri).
 
 ## Bundle
-- (diisi setelah bundle --dry-run)
+- Bundle nyata: transcripts.tar.gz 233.750 byte,
+  sha256 081d177ddd56ead57ccaa38766b6913db326619c5a51c862b91fff78c302c5ef
+- Bundle flags: --mcp none --provider meta --model muse-spark-1.3
+  --effort default --parent-session <trim batch57>
+- Dry-run lolos (2 session files; parent-session slice 271.261 byte
+  dari trim 75.325.353 byte < cap 128 MiB; 0 prompt user baru sejak
+  trim batch57 seq 34218 — last user msg tetap "KEMARIN" 8 Des
+  05:10 UTC).
+- Rantai diverifikasi via muse.db nearest-first (pola sibling):
+  builder 9757856d -> koordinator 89e6ba2a -> root 6c7641a4.
+- Peringatan bundle (bukan gagal): sesi koordinator "left out" karena
+  turn chat utama yang memulainya dinilai mulai 05:10:59Z (sebelum
+  buka) — pola sama seperti batch56/57; check tetap PASS
+  thinking_in_window (semua 112 timestamp di dalam jendela) dan sesi
+  koordinator tetap tercatat di bundle (74 baris, cut ke turn yang
+  memulai builder). Peringatan usage rows 0 = urusan finisher
+  (thinking_priced). Peringatan "read sources" soal sesi lain yang
+  menulis file di folder batch57/cat-review: hanya dibaca sebagai
+  referensi struktur, TIDAK ada file yang disalin/dipakai; semua file
+  entry ini ditulis fresh.
+
+## Akun
+- @rapid-pika-70, wallet 8QhbYm7kNGpZ2FsrtVL1unDtK2KE7pcKcfXRfnZKu4jr.
+- TIDAK ada `makefun login`, TIDAK ada submit (tugas builder saja).
+  Keypair tidak disentuh/dibaca isinya.
+- Agent ID builder (untuk finisher --muse-usage):
+  9757856d-a3fa-4cc9-ab6f-aaa528640efd; koordinator
+  89e6ba2a-f6e6-461f-b960-6adfba2a77d6. Usage rows masih perlu
+  dilampirkan finisher.
 
 ## Catatan eksekusi
 - Satu exec (git remote/log di folder sibling cat-review-life-choices)

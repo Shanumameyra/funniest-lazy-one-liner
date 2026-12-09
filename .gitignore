@@ -1,0 +1,8 @@
+kit/
+kit.tar.gz
+transcripts.tar.gz
+transcripts-finisher.tar.gz
+__pycache__/
+*.pyc
+/output/
+u-pad1221-the-funniest-lazy-one-liner-f1153ad7-kit/
